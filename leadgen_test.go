@@ -51,10 +51,10 @@ func TestMinViableClientValue(t *testing.T) {
 }
 
 func TestErrors(t *testing.T) {
-	if _, err := Inputs{Clients: 0}.FullyLoadedCostPerClient(); err != ErrNoClients {
+	if _, err := (Inputs{Clients: 0}).FullyLoadedCostPerClient(); err != ErrNoClients {
 		t.Fatalf("want ErrNoClients, got %v", err)
 	}
-	if _, err := Inputs{AdSpend: -1, Clients: 1}.FullyLoadedCostPerClient(); err != ErrNegative {
+	if _, err := (Inputs{AdSpend: -1, Clients: 1}).FullyLoadedCostPerClient(); err != ErrNegative {
 		t.Fatalf("want ErrNegative, got %v", err)
 	}
 	f := Funnel{Clicks: 0, ConvertPct: 1, ReplyPct: 1, BookPct: 1, CloseDivisor: 1}
